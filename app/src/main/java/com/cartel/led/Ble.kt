@@ -15,13 +15,24 @@ private fun uuid(x: String) = UUID.fromString("E68ADC$x-70CC-42F2-9502-2185A12A6
 private val SERVICIO = uuid("60"); private val TX = uuid("61"); private val RX = uuid("62")
 private val CCCD = UUID.fromString("00002902-0000-1000-8000-00805f9b34fb")
 
-data class Equipo(val device: BluetoothDevice, val nombre: String?)
+data class Equipo(val device: BluetoothDevice, val nombre: String?, val rssi: Int, val anunciaUuid: Boolean) {
+    val mac: String get() = device.address
+    /** MAC pública: bit de administración local (0x02 del primer byte) en 0. */
+    val macPublica: Boolean get() = (mac.substring(0, 2).toInt(16) and 0x02) == 0
+    val posibleCartel: Boolean get() = anunciaUuid || macPublica
+}
+
+data class CartelGuardado(val mac: String, val nombre: String?)
 
 class Ble(private val ctx: Context) {
     private val adaptador = ctx.getSystemService(BluetoothManager::class.java).adapter
+    private val prefs = ctx.getSharedPreferences("cartel", Context.MODE_PRIVATE)
     val equipos = MutableStateFlow<List<Equipo>>(emptyList())
     val estado = MutableStateFlow("Desconectado")
     val listo = MutableStateFlow(false)
+    val buscando = MutableStateFlow(false)
+    val ultimo = MutableStateFlow(prefs.getString("mac", null)?.let { CartelGuardado(it, prefs.getString("nombre", null)) })
+    private var nombreActual: String? = null
     private var gatt: BluetoothGatt? = null
     private val avisos = Channel<ByteArray>(Channel.UNLIMITED)
     private val escrito = Channel<Boolean>(Channel.CONFLATED)
@@ -40,32 +51,42 @@ class Ble(private val ctx: Context) {
             override fun onScanResult(t: Int, r: ScanResult) {
                 val d = r.device
                 val nombre = r.scanRecord?.deviceName ?: d.name
+                val uuid = r.scanRecord?.serviceUuids?.any { it.uuid.toString().startsWith("e68adc60", true) } == true
                 val lista = equipos.value
                 val i = lista.indexOfFirst { it.device.address == d.address }
-                if (i < 0) equipos.value = lista + Equipo(d, nombre)
-                else if (nombre != null && nombre != lista[i].nombre)
-                    equipos.value = lista.toMutableList().also { it[i] = Equipo(d, nombre) }
+                if (i < 0) equipos.value = lista + Equipo(d, nombre, r.rssi, uuid)
+                else {
+                    val o = lista[i]
+                    // Suaviza el RSSI para que la lista no salte constantemente.
+                    val nuevo = o.copy(nombre = nombre ?: o.nombre, rssi = (o.rssi * 0.7 + r.rssi * 0.3).toInt(),
+                        anunciaUuid = o.anunciaUuid || uuid)
+                    equipos.value = lista.toMutableList().also { it[i] = nuevo }
+                }
             }
-            override fun onScanFailed(e: Int) {
-                detener()
-                estado.value = "Error de búsqueda $e"
-            }
+            override fun onScanFailed(e: Int) { detener(); estado.value = "Error de búsqueda $e" }
         }
         escaneo = cb
         val ajustes = ScanSettings.Builder().setScanMode(ScanSettings.SCAN_MODE_LOW_LATENCY).build()
         s.startScan(null, ajustes, cb) // filters = null: todos los dispositivos
+        buscando.value = true
         reloj.postDelayed(finBusqueda, 15_000)
     }
 
     fun detener() {
         reloj.removeCallbacks(finBusqueda)
         escaneo?.let { adaptador?.bluetoothLeScanner?.stopScan(it) }
-        escaneo = null
+        escaneo = null; buscando.value = false
     }
 
-    fun conectar(d: BluetoothDevice) {
-        detener(); cerrar(); estado.value = "Conectando…"
+    fun conectar(d: BluetoothDevice, nombre: String?) {
+        detener(); cerrar(); estado.value = "Conectando…"; nombreActual = nombre
         gatt = d.connectGatt(ctx, false, callback, BluetoothDevice.TRANSPORT_LE)
+    }
+
+    fun reconectar() {
+        val u = ultimo.value ?: return
+        val d = runCatching { adaptador?.getRemoteDevice(u.mac) }.getOrNull()
+        if (d == null) estado.value = "Activa el Bluetooth" else conectar(d, u.nombre)
     }
 
     fun cerrar() { gatt?.close(); gatt = null; listo.value = false }
@@ -84,6 +105,10 @@ class Ble(private val ctx: Context) {
         }
         override fun onDescriptorWrite(g: BluetoothGatt, d: BluetoothGattDescriptor, s: Int) {
             if (s != 0) return
+            // Servicio y característica verificados: es un cartel compatible, se guarda su MAC.
+            val mac = g.device.address
+            prefs.edit().putString("mac", mac).putString("nombre", nombreActual).apply()
+            ultimo.value = CartelGuardado(mac, nombreActual)
             listo.value = true; estado.value = "Conectado"
             val t = Calendar.getInstance()
             escribir(Protocolo.hora(t[Calendar.HOUR_OF_DAY], t[Calendar.MINUTE]))
