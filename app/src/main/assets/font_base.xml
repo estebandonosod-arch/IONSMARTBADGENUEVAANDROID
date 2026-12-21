@@ -1,0 +1,426 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<font>
+	<word id="41">
+		0078CCCCCCFCCCCCCCCC00
+	</word>
+	<word id="42">
+		00F8CCCCCCF8CCCCCCF800
+	</word>
+	<word id="43">
+		0078CCC0C0C0C0C0CC7800
+	</word>
+	<word id="44">
+		00F8CCCCCCCCCCCCCCF800
+	</word>
+	<word id="45">
+		00FCC0C0C0F8C0C0C0FC00
+	</word>
+	<word id="46">
+		00FCC0C0C0F8C0C0C0C000
+	</word>
+	<word id="47">
+		0078CCC0C0DCCCCCCC7800
+	</word>
+	<word id="48">
+		00CCCCCCCCFCCCCCCCCC00
+	</word>
+	<word id="49">
+		00F060606060606060F000
+	</word>
+	<word id="4A">
+		001C0C0C0C0C0C0CCC7800
+	</word>
+	<word id="4B">
+		00CCCCCCD8F0D8CCCCCC00
+	</word>
+	<word id="4C">
+		00C0C0C0C0C0C0C0C4FC00
+	</word>
+	<word id="4D">
+		00C6EEFED6C6C6C6C6C600
+	</word>
+	<word id="4E">
+		00CCECFCDCCCCCCCCCCC00
+	</word>
+	<word id="4F">
+		0078CCCCCCCCCCCCCC7800
+	</word>
+	<word id="50">
+		00F8CCCCCCF8C0C0C0C000
+	</word>
+	<word id="51">
+		0078CCCCCCCCCCCCCC780C
+	</word>
+	<word id="52">
+		00F8CCCCCCF8D8CCCCCC00
+	</word>
+	<word id="53">
+		0078CCC0C0780C0CCC7800
+	</word>
+	<word id="54">
+		00FC303030303030303000
+	</word>
+	<word id="55">
+		00CCCCCCCCCCCCCCCC7800
+	</word>
+	<word id="56">
+		00CCCCCCCCCCCCCC783000
+	</word>
+	<word id="57">
+		00C6C6C6C6C6D6FEEEC600
+	</word>
+	<word id="58">
+		00CCCCCC783078CCCCCC00
+	</word>
+	<word id="59">
+		00CCCCCCCC783030303000
+	</word>
+	<word id="5A">
+		00FC8C0C183060C0C4FC00
+	</word>
+	<word id="61">
+		00000000780C7CCCCC7C00
+	</word>
+	<word id="62">
+		00C0C0C0F8CCCCCCCCF800
+	</word>
+	<word id="63">
+		0000000078CCC0C0CC7800
+	</word>
+	<word id="64">
+		000C0C0C7CCCCCCCCC7C00
+	</word>
+	<word id="65">
+		0000000078CCFCC0CC7800
+	</word>
+	<word id="66">
+		00306860F8606060606000
+	</word>
+	<word id="67">
+		000000007CCCCCCC7C0C78
+	</word>
+	<word id="68">
+		00C0C0C0F8CCCCCCCCCC00
+	</word>
+	<word id="69">
+		0000C000C0C0C0C0C06000
+	</word>
+	<word id="6A">
+		000030003030303030B060
+	</word>
+	<word id="6B">
+		00C0C0CCD8F0E0F0D8CC00
+	</word>
+	<word id="6C">
+		00C0C0C0C0C0C0C0C07000
+	</word>
+	<word id="6D">
+		00000000E6FFDBDBDBDB00
+	</word>
+	<word id="6E">
+		00000000F8CCCCCCCCCC00
+	</word>
+	<word id="6F">
+		0000000078CCCCCCCC7800
+	</word>
+	<word id="70">
+		00000000F8CCCCCCF8C0C0
+	</word>
+	<word id="71">
+		000000007CCCCCCC7C0C0C
+	</word>
+	<word id="72">
+		00000000F0D8C0C0C0C000
+	</word>
+	<word id="73">
+		0000000078CC6018CC7800
+	</word>
+	<word id="74">
+		00606060F0606060603000
+	</word>
+	<word id="75">
+		00000000CCCCCCCCCC7C00
+	</word>
+	<word id="76">
+		00000000CCCCCCCC783000
+	</word>
+	<word id="77">
+		00000000DBDBDBDBFF6600
+	</word>
+	<word id="78">
+		00000000C66C38386CC600
+	</word>
+	<word id="79">
+		00000000CCCCCCCC7C0C78
+	</word>
+	<word id="7A">
+		00000000FC983060C4FC00
+	</word>
+	<word id="C1">
+		18300078CCCCFCCCCCCC00
+	</word>
+	<word id="C0">
+		60300078CCCCFCCCCCCC00
+	</word>
+	<word id="C4">
+		00480078CCCCFCCCCCCC00
+	</word>
+	<word id="C2">
+		30480078CCCCFCCCCCCC00
+	</word>
+	<word id="C9">
+		183000FCC0C0F8C0C0FC00
+	</word>
+	<word id="C8">
+		603000FCC0C0F8C0C0FC00
+	</word>
+	<word id="CB">
+		004800FCC0C0F8C0C0FC00
+	</word>
+	<word id="CA">
+		304800FCC0C0F8C0C0FC00
+	</word>
+	<word id="CD">
+		306000F06060606060F000
+	</word>
+	<word id="CF">
+		009000F06060606060F000
+	</word>
+	<word id="CE">
+		609000F06060606060F000
+	</word>
+	<word id="D3">
+		18300078CCCCCCCCCC7800
+	</word>
+	<word id="D6">
+		00480078CCCCCCCCCC7800
+	</word>
+	<word id="D4">
+		30480078CCCCCCCCCC7800
+	</word>
+	<word id="DA">
+		183000CCCCCCCCCCCC7800
+	</word>
+	<word id="D9">
+		603000CCCCCCCCCCCC7800
+	</word>
+	<word id="DC">
+		004800CCCCCCCCCCCC7800
+	</word>
+	<word id="DB">
+		304800CCCCCCCCCCCC7800
+	</word>
+	<word id="0178">
+		004800CCCCCC7830303000
+	</word>
+	<word id="D1">
+		28500088C8E8F8D8C8C800
+	</word>
+	<word id="C7">
+		0078CCC0C0C0C0CC783060
+	</word>
+	<word id="C6">
+		00001FC03C006C00CC00FF80CC00CC00CC00CFC00000
+	</word>
+	<word id="0152">
+		000077C0CC00CC00CC00CF80CC00CC00CC0077C00000
+	</word>
+	<word id="DF">
+		00F8CCCCC8DCC6C6C6DC00
+	</word>
+	<word id="E1">
+		00183000780C7CCCCC7C00
+	</word>
+	<word id="E0">
+		00603000780C7CCCCC7C00
+	</word>
+	<word id="E4">
+		00004800780C7CCCCC7C00
+	</word>
+	<word id="E2">
+		00304800780C7CCCCC7C00
+	</word>
+	<word id="E9">
+		0018300078CCFCC0CC7800
+	</word>
+	<word id="E8">
+		0060300078CCFCC0CC7800
+	</word>
+	<word id="EB">
+		0000480078CCFCC0CC7800
+	</word>
+	<word id="EA">
+		0030480078CCFCC0CC7800
+	</word>
+	<word id="ED">
+		0060C000C0C0C0C0C06000
+	</word>
+	<word id="EF">
+		0000900060606060603000
+	</word>
+	<word id="EE">
+		0060900060606060603000
+	</word>
+	<word id="F3">
+		0018300078CCCCCCCC7800
+	</word>
+	<word id="F6">
+		0000480078CCCCCCCC7800
+	</word>
+	<word id="F4">
+		0030480078CCCCCCCC7800
+	</word>
+	<word id="FA">
+		00183000CCCCCCCCCC7C00
+	</word>
+	<word id="F9">
+		00603000CCCCCCCCCC7C00
+	</word>
+	<word id="FC">
+		00004800CCCCCCCCCC7C00
+	</word>
+	<word id="FB">
+		00304800CCCCCCCCCC7C00
+	</word>
+	<word id="FF">
+		00004800CCCCCCCC7C0C78
+	</word>
+	<word id="F1">
+		00285000F8CCCCCCCCCC00
+	</word>
+	<word id="E7">
+		0000000078CCC0CC783060
+	</word>
+	<word id="E6">
+		000000000000000077800CC07FC0CC00CCC077800000
+	</word>
+	<word id="0153">
+		00000000000000007780CCC0CFC0CC00CCC077800000
+	</word>
+	<word id="30">
+		0078CCCCDCFCECCCCC7800
+	</word>
+	<word id="31">
+		0060E0606060606060F000
+	</word>
+	<word id="32">
+		0078CC0C183060C0C4FC00
+	</word>
+	<word id="33">
+		0078CC0C0C780C0CCC7800
+	</word>
+	<word id="34">
+		000C1C3C6CCCFE0C0C0C00
+	</word>
+	<word id="35">
+		00FCC0C0F80C0C0CCC7800
+	</word>
+	<word id="36">
+		0078CCC0C0F8CCCCCC7800
+	</word>
+	<word id="37">
+		00FC8C0C18183030303000
+	</word>
+	<word id="38">
+		0078CCCCCC78CCCCCC7800
+	</word>
+	<word id="39">
+		0078CCCCCC7C0C0CCC7800
+	</word>
+	<word id="2E">
+		0000000000000000C0C000
+	</word>
+	<word id="2C">
+		0000000000000000C0C040
+	</word>
+	<word id="2D">
+		0000000000F8F800000000
+	</word>
+	<word id="2010">
+		0000000000F8F800000000
+	</word>
+	<word id="2012">
+		0000000000F8F800000000
+	</word>
+	<word id="2013">
+		0000000000F8F800000000
+	</word>
+	<word id="3A">
+		000000C0C00000C0C00000
+	</word>
+	<word id="3B">
+		000000C0C00000C0C04000
+	</word>
+	<word id="27">
+		C0C0C00000000000000000
+	</word>
+	<word id="2018">
+		C0C0C00000000000000000
+	</word>
+	<word id="2019">
+		C0C0C00000000000000000
+	</word>
+	<word id="22">
+		D8D8D80000000000000000
+	</word>
+	<word id="201C">
+		D8D8D80000000000000000
+	</word>
+	<word id="201D">
+		D8D8D80000000000000000
+	</word>
+	<word id="3D">
+		000000F8F800F8F8000000
+	</word>
+	<word id="3F">
+		0078CC0C0C183000303000
+	</word>
+	<word id="21">
+		00C0C0C0C0C0C000C0C000
+	</word>
+	<word id="24">
+	    00107CD6D07C16D67C1000
+	</word>
+	<word id="2B">
+		0000003030FCFC30300000
+	</word>
+	<word id="25">
+		0000C4CC183060CC8C0000
+	</word>
+	<word id="29">
+		80C060606060606060C080
+	</word>
+	<word id="28">
+		2060C0C0C0C0C0C0C06020
+	</word>
+	<word id="40">
+		003E6363676B6B67603E00
+	</word>
+	<word id="2F">
+		30303070606060E0C0C0C0
+	</word>
+	<word id="5C">
+		C0C0C0E060606070303030
+	</word>
+	<word id="23">
+		006C6CFE6C6C6CFE6C6C00
+	</word>
+	<word id="26">
+		0070D8D870367CCCCC7800
+	</word>
+	<word id="A3">
+		003C666060F8606066FE00
+	</word>
+	<word id="20AC">
+		003C6660F860F860663C00
+	</word>
+	<word id="BF">
+		0030003030180C0CCC7800
+	</word>
+	<word id="A1">
+		00C000C0C0C0C0C0C0C000
+	</word>
+	<word id="20">
+		0000000000000000000000
+	</word>
+</font>
