@@ -6,6 +6,8 @@ import androidx.activity.*
 import androidx.activity.compose.*
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
@@ -49,7 +51,8 @@ class MainActivity : ComponentActivity() {
         var brillo by rememberSaveable { mutableIntStateOf(2) }
         var fuente by rememberSaveable { mutableIntStateOf(0) }
         val permisos = rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) {
-            if (it.values.all { ok -> ok }) ble.buscar() else ble.estado.value = "Permiso de Bluetooth denegado"
+            if (it.values.all { ok -> ok }) ble.buscar()
+            else ble.estado.value = "Faltan permisos: acepta Bluetooth y ubicación precisa"
         }
         Scaffold { margen ->
             Column(
@@ -58,10 +61,24 @@ class MainActivity : ComponentActivity() {
             ) {
                 Text("Cartel LED", style = MaterialTheme.typography.headlineMedium)
                 Text(estado)
-                Button({ permisos.launch(arrayOf(Manifest.permission.BLUETOOTH_SCAN, Manifest.permission.BLUETOOTH_CONNECT)) },
-                    enabled = !enviando) { Text("Buscar carteles") }
-                equipos.forEach { d ->
-                    OutlinedButton({ ble.conectar(d) }, enabled = !enviando) { Text("${d.name ?: "Cartel"} (${d.address})") }
+                Button(
+                    onClick = {
+                        permisos.launch(arrayOf(
+                            Manifest.permission.BLUETOOTH_SCAN,
+                            Manifest.permission.BLUETOOTH_CONNECT,
+                            Manifest.permission.ACCESS_FINE_LOCATION,
+                            Manifest.permission.ACCESS_COARSE_LOCATION
+                        ))
+                    },
+                    enabled = !enviando
+                ) { Text("Buscar dispositivos") }
+                if (equipos.isNotEmpty()) Text("Toca tu cartel para conectarte (${equipos.size}):")
+                LazyColumn(Modifier.fillMaxWidth().heightIn(max = 280.dp)) {
+                    items(equipos, key = { it.device.address }) { e ->
+                        OutlinedButton({ ble.conectar(e.device) }, Modifier.fillMaxWidth(), enabled = !enviando) {
+                            Text(e.nombre?.let { "$it\n${e.device.address}" } ?: e.device.address)
+                        }
+                    }
                 }
                 OutlinedTextField(texto, { texto = it }, Modifier.fillMaxWidth(),
                     label = { Text("Mensajes (uno por línea, máximo 8)") })
