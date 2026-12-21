@@ -4,6 +4,8 @@ package com.cartel.led
 import android.bluetooth.*
 import android.bluetooth.le.*
 import android.content.Context
+import android.os.Handler
+import android.os.Looper
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.*
@@ -13,31 +15,53 @@ private fun uuid(x: String) = UUID.fromString("E68ADC$x-70CC-42F2-9502-2185A12A6
 private val SERVICIO = uuid("60"); private val TX = uuid("61"); private val RX = uuid("62")
 private val CCCD = UUID.fromString("00002902-0000-1000-8000-00805f9b34fb")
 
+data class Equipo(val device: BluetoothDevice, val nombre: String?)
+
 class Ble(private val ctx: Context) {
     private val adaptador = ctx.getSystemService(BluetoothManager::class.java).adapter
-    val equipos = MutableStateFlow<List<BluetoothDevice>>(emptyList())
+    val equipos = MutableStateFlow<List<Equipo>>(emptyList())
     val estado = MutableStateFlow("Desconectado")
     val listo = MutableStateFlow(false)
     private var gatt: BluetoothGatt? = null
     private val avisos = Channel<ByteArray>(Channel.UNLIMITED)
     private val escrito = Channel<Boolean>(Channel.CONFLATED)
     private var escaneo: ScanCallback? = null
+    private val reloj = Handler(Looper.getMainLooper())
+    private val finBusqueda = Runnable {
+        detener()
+        estado.value = "Búsqueda terminada: ${equipos.value.size} equipos"
+    }
 
     fun buscar() {
         val s = adaptador?.takeIf { it.isEnabled }?.bluetoothLeScanner
         if (s == null) { estado.value = "Activa el Bluetooth"; return }
         detener(); equipos.value = emptyList(); estado.value = "Buscando…"
-        escaneo = object : ScanCallback() {
+        val cb = object : ScanCallback() {
             override fun onScanResult(t: Int, r: ScanResult) {
-                val nombre = r.scanRecord?.deviceName ?: return
-                if ((nombre.startsWith("Smart") || nombre.startsWith("IUL8")) && r.device !in equipos.value)
-                    equipos.value += r.device
+                val d = r.device
+                val nombre = r.scanRecord?.deviceName ?: d.name
+                val lista = equipos.value
+                val i = lista.indexOfFirst { it.device.address == d.address }
+                if (i < 0) equipos.value = lista + Equipo(d, nombre)
+                else if (nombre != null && nombre != lista[i].nombre)
+                    equipos.value = lista.toMutableList().also { it[i] = Equipo(d, nombre) }
             }
-            override fun onScanFailed(e: Int) { estado.value = "Error de búsqueda $e" }
-        }.also { s.startScan(it) }
+            override fun onScanFailed(e: Int) {
+                detener()
+                estado.value = "Error de búsqueda $e"
+            }
+        }
+        escaneo = cb
+        val ajustes = ScanSettings.Builder().setScanMode(ScanSettings.SCAN_MODE_LOW_LATENCY).build()
+        s.startScan(null, ajustes, cb) // filters = null: todos los dispositivos
+        reloj.postDelayed(finBusqueda, 15_000)
     }
 
-    fun detener() { escaneo?.let { adaptador?.bluetoothLeScanner?.stopScan(it) }; escaneo = null }
+    fun detener() {
+        reloj.removeCallbacks(finBusqueda)
+        escaneo?.let { adaptador?.bluetoothLeScanner?.stopScan(it) }
+        escaneo = null
+    }
 
     fun conectar(d: BluetoothDevice) {
         detener(); cerrar(); estado.value = "Conectando…"
